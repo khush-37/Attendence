@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Attendance System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.navbar{
+background:#007bff;
+color:white;
+padding:10px;
+font-size:15px;
+}
+
+.container{
+width:400px;
+margin:auto;
+margin-top:80px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+input,select{
+padding:8px;
+margin:5px;
+width:90%;
+}
+
+button{
+padding:10px;
+background:green;
+border-radius: 20px;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.record{
+background: blue;
+border-radius: 20px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="navbar">
+<h2>Student Attendance System</h2>
+</div>
+
+<div class="container">
+
+<h2>Mark your attendance here</h2>
+<input type="text" id="name" placeholder="Name"><br>
+
+<input type="text" id="course" placeholder="Course"><br>
+
+<input type="number" id="roll" placeholder="Roll Number"><br>
+
+<input type="date" id="date"><br>
+
+<select id="status">
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select><br><br>
+
+<button onclick="addAttendance()">Submit Attendance</button>
+
+<br>
+
+<button class="record" onclick="openRecord()">View Attendance Record</button>
+
+</div>
+
+<script>
+
+function addAttendance(){
+
+var roll=document.getElementById("roll").value;
+var name=document.getElementById("name").value;
+var course=document.getElementById("course").value;
+var date=document.getElementById("date").value;
+var status=document.getElementById("status").value;
+
+var xhr=new XMLHttpRequest();
+
+xhr.open("POST","insert.php",true);
+
+xhr.setRequestHeader("Content-type","application/x-www-form-urlencoded");
+
+xhr.send("roll="+roll+"&name="+name+"&course="+course+"&date="+date+"&status="+status);
+
+}
+
+function openRecord(){
+
+window.open("fetch.php","_blank");
+
+}
+
+</script>
+
+</body>
+</html>
